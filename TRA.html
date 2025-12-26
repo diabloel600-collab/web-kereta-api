@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemesanan Tiket Kereta Api</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .form-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+        }
+
+        .form-section {
+            padding: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .form-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-align: center;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .train-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .train-icon::before {
+            content: "🚂";
+            font-size: 2em;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .form-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .row {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .form-section {
+                padding: 20px;
+            }
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .summary h3 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚂 Pemesanan Tiket Kereta Api</h1>
+            <p>Pilih rute, isi data penumpang, dan lakukan pembayaran</p>
+        </header>
+
+        <div class="form-wrapper">
+            <!-- Form 1: Rute Perjalanan -->
+            <div class="form-section">
+                <div class="train-icon"></div>
+                <h2>1. Rute Perjalanan</h2>
+                
+                <div class="form-group row">
+                    <div>
+                        <label for="from">Stasiun Asal</label>
+                        <select id="from">
+                            <option value="">Pilih Stasiun</option>
+                            <option value="probolinggo">Probolinggo (PBG)</option>
+                            <option value="malang">Malang (MLG)</option>
+                            <option value="surabaya">Surabaya (SBY)</option>
+                            <option value="jember">Jember (JB)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="to">Stasiun Tujuan</label>
+                        <select id="to">
+                            <option value="">Pilih Stasiun</option>
+                            <option value="probolinggo">Probolinggo (PBG)</option>
+                            <option value="surabaya">Surabaya (SBY)</option>
+                            <option value="malang">Malang (MLG)</option>
+                            <option value="jember">Jember (JB)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Tanggal Berangkat</label>
+                    <input type="date" id="date" min="2025-12-25">
+                </div>
+
+                <div class="form-group row">
+                    <div>
+                        <label for="class">Kelas</label>
+                        <select id="class">
+                            <option value="">Pilih Kelas</option>
+                            <option value="ekonomi">Ekonomi</option>
+                            <option value="bisnis">Bisnis</option>
+                            <option value="eksekutif">Eksekutif</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="passengers">Jumlah Penumpang</label>
+                        <select id="passengers">
+                            <option value="1">1 Orang</option>
+                            <option value="2">2 Orang</option>
+                            <option value="3">3 Orang</option>
+                            <option value="4">4 Orang</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="nextStep(1)">Lanjut ke Penumpang</button>
+            </div>
+
+            <!-- Form 2: Data Penumpang -->
+            <div class="form-section">
+                <div class="train-icon"></div>
+                <h2>2. Data Penumpang</h2>
+                
+                <div class="form-group">
+                    <label for="passenger1">Nama Lengkap Penumpang 1</label>
+                    <input type="text" id="passenger1" placeholder="Nama lengkap sesuai KTP">
+                </div>
+
+                <div class="form-group row">
+                    <div>
+                        <label for="age1">Umur</label>
+                        <input type="number" id="age1" min="1" max="120" placeholder="Umur">
+                    </div>
+                    <div>
+                        <label for="gender1">Jenis Kelamin</label>
+                        <select id="gender1">
+                            <option value="">Pilih</option>
+                            <option value="laki">Laki-laki</option>
+                            <option value="perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">No. HP</label>
+                    <input type="tel" id="phone" placeholder="08xxxxxxxxx">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email (Opsional)</label>
+                    <input type="email" id="email" placeholder="email@example.com">
+                </div>
+
+                <button class="btn btn-primary" onclick="nextStep(2)">Lanjut ke Pembayaran Anda</button>
+            </div>
+
+            <!-- Form 3: Pembayaran -->
+            <div class="form-section">
+                <div class="train-icon"></div>
+                <h2>3. Pembayaran</h2>
+                
+                <div class="form-group">
+                    <label for="name">Nama Pemilik Kartu</label>
+                    <input type="text" id="name" placeholder="Nama sesuai kartu">
+                </div>
+
+                <div class="form-group row">
+                    <div>
+                        <label for="card">No. Kartu</label>
+                        <input type="text" id="card" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div>
+                        <label for="expiry">Exp. Date</label>
+                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div>
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123" maxlength="3">
+                    </div>
+                    <div>
+                        <label for="method">Metode Pembayaran</label>
+                        <select id="method">
+                            <option value="kartu">Kartu Kredit/Debit</option>
+                            <option value="transfer">Transfer Bank</option>
+                            <option value="ewallet">E-Wallet</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h3>Total: Rp 450.000</h3>
+                    <p>(Promo Untuk 2 Penumpang Eksekutif PBG-MLG)</p>
+                </div>
+
+                <button class="btn btn-primary full-width" onclick="confirmBooking()">Konfirmasi Pesanan Anda</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            alert(`Melanjutkan ke langkah ${step + 1}`);
+        }
+
+        function confirmBooking() {
+            alert('Pesanan berhasil dikonfirmasi! E-ticket akan dikirim ke email Anda Terima Kasih.');
+        }
+    </script>
+</body>
+</html>
